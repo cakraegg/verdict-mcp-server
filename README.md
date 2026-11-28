@@ -78,7 +78,15 @@ ditolak skema. Tidak ada tes berbayar (butuh key + USDC asli).
   (`io.github.cakraegg/verdict-mcp-server`, skema 2025-10-17).
 - `package.json` — paket npm `@cakraegg/verdict-mcp-server`.
 - `.github/workflows/publish-mcp.yml` — publish otomatis ke Registry via
-  GitHub Actions (OIDC, tanpa token manual).
+  GitHub Actions (OIDC, tanpa token manual). **BELUM ter-push 28 Nov 2026:**
+  token `gh` di VM tidak punya scope `workflow`, GitHub menolak push file
+  workflow ("refusing to allow an OAuth App to create or update workflow
+  without `workflow` scope"). File-nya ada di
+  `~/workspace/circle-api/mcp-server/.github/workflows/publish-mcp.yml` —
+  tambahkan lewat web UI GitHub (Add file → Upload files) atau dengan
+  token yang punya scope `workflow`. Tanpa file ini, publish Registry
+  tetap bisa lewat `mcp-publisher login github` + `mcp-publisher publish`
+  dari mesin lokal.
 
 ## Status publikasi — SIAP, BUTUH AKUN (belum terdaftar)
 
