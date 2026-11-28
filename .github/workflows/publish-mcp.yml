@@ -1,0 +1,32 @@
+# Publish Verdict MCP Server ke Official MCP Registry via GitHub OIDC.
+# Jalan otomatis saat release dibuat (atau manual dari tab Actions).
+# Syarat: repo publik cakraegg/verdict-mcp-server + paket npm
+# @cakraegg/verdict-mcp-server sudah terbit (npm publish).
+# Auth registry memakai OIDC GitHub Actions — tanpa token manual.
+name: Publish MCP Server
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install mcp-publisher
+        run: |
+          curl -L https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher-linux-amd64.tar.gz -o /tmp/mcp-publisher.tar.gz
+          tar -xzf /tmp/mcp-publisher.tar.gz -C /tmp
+          sudo mv /tmp/mcp-publisher /usr/local/bin/mcp-publisher
+          mcp-publisher --version
+      - name: Publish to MCP Registry
+        run: mcp-publisher publish
