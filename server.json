@@ -1,1 +1,22 @@
-{"$schema":"https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json","description":"MCP server for three x402 pay-per-call verdict APIs on Base: Token Safety Verdict (0-100 token safety score + flags before a swap), Wallet Verdict (0-100 wallet risk score before interacting with a wallet), and Token Verdict v2 (grade A-F + one-line roast + live metrics for any token). $0.005/call (Token Safety, Wallet Verdict) and $0.02/call (Token Verdict v2) in USDC on Base, no API key — paid automatically from the wallet in X402_PRIVATE_KEY.","name":"io.github.cakraegg/verdict-mcp-server","packages":[{"identifier":"@cakraegg/verdict-mcp-server","registryType":"npm","transport":{"type":"stdio"},"version":"1.1.0"}],"repository":{"id":"io.github.cakraegg/verdict-mcp-server","source":"github","url":"https://github.com/cakraegg/verdict-mcp-server"},"title":"Token Safety + Wallet Verdict + Token Verdict v2 (x402, Base)","version":"1.1.0"}
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+  "description": "x402 verdict APIs on Base: token safety, wallet risk, token grade. $0.005-$0.02/call USDC, no key.",
+  "name": "io.github.cakraegg/verdict-mcp-server",
+  "packages": [
+    {
+      "identifier": "@cakraegg/verdict-mcp-server",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "1.1.0"
+    }
+  ],
+  "repository": {
+    "id": "io.github.cakraegg/verdict-mcp-server",
+    "source": "github",
+    "url": "https://github.com/cakraegg/verdict-mcp-server"
+  },
+  "title": "Token Safety + Wallet Verdict + Token Verdict v2 (x402, Base)",
+  "version": "1.1.0"
+}
